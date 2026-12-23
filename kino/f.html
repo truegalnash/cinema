@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ЛЮМЬЕР — Киноклуб и авторский кинотеатр</title>
+    <style>
+        /* Базовые настройки и переменные */
+        :root {
+            --bg-dark: #0b0c10;
+            --bg-card: #161822;
+            --bg-secondary: #11131a;
+            --accent: #e50914;
+            --accent-hover: #ff1e29;
+            --gold: #d4af37;
+            --text-main: #f5f5f7;
+            --text-muted: #9ca3af;
+            --border: rgba(255, 255, 255, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Навигация */
+        header {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(11, 12, 16, 0.85);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 18px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: 3px;
+            color: var(--text-main);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            padding: 14px 28px;
+            border-radius: 6px;
+            font-weight: 600;
+            font-size: 0.95rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+        }
+
+        .btn-primary {
+            background-color: var(--accent);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(229, 9, 20, 0.35);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--text-main);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Общие стили секций (экранов) */
+        section {
+            min-height: 100vh;
+            padding: 100px 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-tag {
+            color: var(--gold);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .section-subtitle {
+            color: var(--text-muted);
+            max-width: 600px;
+            margin-bottom: 48px;
+            font-size: 1.1rem;
+        }
+
+        /* ЭКРАН 1: HERO */
+        .hero {
+            position: relative;
+            background: linear-gradient(to right, rgba(11, 12, 16, 0.95) 35%, rgba(11, 12, 16, 0.4) 100%),
+                        url('https://unsplash.com') center/cover no-repeat;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-size: 3.8rem;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 24px;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-muted);
+            margin-bottom: 36px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+        }
+
+        /* ЭКРАН 2: АФИША */
+        .schedule {
+            background-color: var(--bg-secondary);
+        }
+
+        .movies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 28px;
+        }
+
+        .movie-card {
+            background: var(--bg-card);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: transform 0.3s ease;
+        }
+
+        .movie-card:hover {
+            transform: translateY(-6px);
+        }
+
+        .movie-poster {
+            height: 240px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .movie-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            background: rgba(11, 12, 16, 0.85);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: var(--gold);
+        }
+
+        .movie-info {
+            padding: 24px;
+        }
+
+        .movie-meta {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+
+        .movie-title {
+            font-size: 1.4rem;
+            margin-bottom: 12px;
+        }
+
+        .movie-desc {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .movie-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid var(--border);
+            padding-top: 16px;
+        }
+
+        .session-time {
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        /* ЭКРАН 3: ПРЕИМУЩЕСТВА И ФОРМАТЫ */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 24px;
+        }
+
+        .feature-box {
+            background: var(--bg-card);
+            padding: 32px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--accent);
+        }
+
+        .feature-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 12px;
+        }
+
+        .feature-box p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* ЭКРАН 4: ТАРИФЫ И АБОНЕМЕНТЫ */
+        .pricing {
+            background-color: var(--bg-secondary);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 28px;
+            align-items: stretch;
+        }
+
+        .price-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 36px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .price-card.featured {
+            border-color: var(--accent);
+            position: relative;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .popular-tag {
+            position: absolute;
+            top: -12px;
+            right: 24px;
+            background: var(--accent);
+            color: #fff;
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 4px 12px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .price-amount {
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin: 16px 0;
+        }
+
+        .price-amount span {
+            font-size: 1rem;
+            font-weight: 400;
+            color: var(--text-muted);
+        }
+
+        .price-list {
+            list-style: none;
+            margin: 24px 0 32px;
+        }
+
+        .price-list li {
+            margin-bottom: 12px;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .price-list li::before {
+            content: "✓";
+            color: var(--gold);
+            font-weight: bold;
+        }
+
+        /* ЭКРАН 5: КОНТАКТЫ И ПОДПИСКА */
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            background: var(--bg-card);
+            padding: 48px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+        }
+
+        .contact-info h3 {
+            font-size: 1.5rem;
+            margin-bottom: 16px;
+        }
+
+        .contact-item {
+            margin-bottom: 20px;
+            color: var(--text-muted);
+        }
+
+        .contact-item strong {
+            color: var(--text-main);
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .subscribe-form {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .subscribe-form input {
+            padding: 16px;
+            border-radius: 6px;
+            border: 1px solid var(--border);
+            background: var(--bg-dark);
+            color: var(--text-main);
+            font-size: 1rem;
+        }
+
+        .subscribe-form input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        footer {
+            text-align: center;
+            padding: 32px 24px;
+            border-top: 1px solid var(--border);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* Модальное окно бронирования */
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-card);
+            padding: 36px;
+            border-radius: 12px;
+            max-width: 450px;
+            width: 100%;
+            border: 1px solid var(--border);
+            position: relative;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 16px;
+            right: 20px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                padding: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Шапка -->
+    <header>
+        <div class="nav-container">
+            <a href="#hero" class="logo">ЛЮМЬЕР<span>.</span></a>
+            <ul class="nav-links">
+                <li><a href="#schedule">Афиша</a></li>
+                <li><a href="#about">О киноклубе</a></li>
+                <li><a href="#pricing">Билеты</a></li>
+                <li><a href="#contacts">Контакты</a></li>
+            </ul>
+            <a href="#schedule" class="btn btn-primary" style="padding: 10px 20px;">Выбрать сеанс</a>
+        </div>
+    </header>
+
+    <!-- ЭКРАН 1: ГЛАВНЫЙ ЭКРАН (HERO) -->
+    <section id="hero" class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <span class="section-tag">Авторский киноклуб и зал на 60 мест</span>
+                <h1>Кино, которое хочется обсуждать</h1>
+                <p>Ретроспективы культовых режиссеров, фестивальные премьеры на языке оригинала с субтитрами и лекции киноведов перед каждым сеансом.</p>
+                <div class="hero-actions">
+                    <a href="#schedule" class="btn btn-primary">Смотреть афишу</a>
+                    <a href="#about" class="btn btn-outline">Узнать о формате</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 2: АФИША БЛИЖАЙШИХ ПОКАЗОВ -->
+    <section id="schedule" class="schedule">
+        <div class="container">
+            <span class="section-tag">Расписание недели</span>
+            <h2 class="section-title">Ближайшие спецпоказы</h2>
+            <p class="section-subtitle">Все фильмы демонстрируются в оригинальной озвучке с русскими субтитрами в 4K-реставрации.</p>
+
+            <div class="movies-grid">
+                <!-- Фильм 1 -->
+                <div class="movie-card">
+                    <div class="movie-poster" style="background-image: url('https://unsplash.com');">
+                        <span class="movie-badge">Пятница • 20:00</span>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-meta">Нео-нуар, фантастика • 1982 • 18+</div>
+                        <h3 class="movie-title">Бегущий по лезвию (Final Cut)</h3>
+                        <p class="movie-desc">Культовая антиутопия Ридли Скотта на большом экране с вводной лекцией о визуальном стиле киберпанка.</p>
+                        <div class="movie-footer">
+                            <span class="session-time">750 ₽</span>
+                            <button class="btn btn-primary" onclick="openModal('Бегущий по лезвию')">Забронировать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Фильм 2 -->
+                <div class="movie-card">
+                    <div class="movie-poster" style="background-image: url('https://unsplash.com');">
+                        <span class="movie-badge">Суббота • 19:30</span>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-meta">Драма, мелодрама • 2000 • 16+</div>
+                        <h3 class="movie-title">Любовное настроение</h3>
+                        <p class="movie-desc">Шедевр Вонга Карвая о невысказанных чувствах в Гонконге 1960-х. После показа — обсуждение с кинокритиком.</p>
+                        <div class="movie-footer">
+                            <span class="session-time">800 ₽</span>
+                            <button class="btn btn-primary" onclick="openModal('Любовное настроение')">Забронировать</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Фильм 3 -->
+                <div class="movie-card">
+                    <div class="movie-poster" style="background-image: url('https://unsplash.com');">
+                        <span class="movie-badge">Воскресенье • 18:00</span>
+                    </div>
+                    <div class="movie-info">
+                        <div class="movie-meta">Триллер, драма • 2019 • 18+</div>
+                        <h3 class="movie-title">Паразиты (Ч/Б версия)</h3>
+                        <p class="movie-desc">Специальная монохромная версия оскароносной картины Пон Джун-хо, раскрывающая новые грани социальной сатиры.</p>
+                        <div class="movie-footer">
+                            <span class="session-time">750 ₽</span>
+                            <button class="btn btn-primary" onclick="openModal('Паразиты (Ч/Б версия)')">Забронировать</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 3: О КИНОКЛУБЕ И ПРЕИМУЩЕСТВАХ -->
+    <section id="about">
+        <div class="container">
+            <span class="section-tag">Атмосфера и технологии</span>
+            <h2 class="section-title">Больше, чем просто кинозал</h2>
+            <p class="section-subtitle">Мы создали пространство для тех, кто ценит камерность, чистый звук и живой диалог после финальных титров.</p>
+
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">🎞️</div>
+                    <h3>Оригинальная дорожка</h3>
+                    <p>Никакого дубляжа: слышим настоящие голоса актеров и авторскую звуковую режиссуру с аккуратными субтитрами.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🔊</div>
+                    <h3>Звук Dolby Atmos</h3>
+                    <p>Акустическая подготовка камерного зала позволяет уловить каждый шорох и нюанс саундтрека.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🎙️</div>
+                    <h3>Лекции и дискуссии</h3>
+                    <p>Перед сеансом — 15-минутный контекст от киноведа, после — свободный микрофон и обмен впечатлениями.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">☕</div>
+                    <h3>Кинобар и библиотека</h3>
+                    <p>Спешелти-кофе, авторские напитки и стеллаж с редкими книгами по теории кино в фойе.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 4: ТАРИФЫ И АБОНЕМЕНТЫ -->
+    <section id="pricing" class="pricing">
+        <div class="container">
+            <span class="section-tag">Форматы посещения</span>
+            <h2 class="section-title">Билеты и клубные карты</h2>
+            <p class="section-subtitle">Выберите разовый визит или станьте постоянным резидентом нашего киноклуба.</p>
+
+            <div class="pricing-grid">
+                <!-- Тариф 1 -->
+                <div class="price-card">
+                    <div>
+                        <h3>Разовый билет</h3>
+                        <div class="price-amount">750 ₽ <span>/ сеанс</span></div>
+                        <ul class="price-list">
+                            <li>Место в основном зале</li>
+                            <li>Участие в лекции и обсуждении</li>
+                            <li>Печатный буклет о фильме</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline" onclick="openModal('Разовый билет')">Купить билет</button>
+                </div>
+
+                <!-- Тариф 2 -->
+                <div class="price-card featured">
+                    <span class="popular-tag">Выбор зрителей</span>
+                    <div>
+                        <h3>Абонемент «Синефил»</h3>
+                        <div class="price-amount">2 400 ₽ <span>/ 4 сеанса</span></div>
+                        <ul class="price-list">
+                            <li>4 любых показа в течение 2 месяцев</li>
+                            <li>Приоритетный выбор мест в зале</li>
+                            <li>Бесплатный напиток в кинобаре на каждом сеансе</li>
+                            <li>Доступ в закрытый чат киноклуба</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="openModal('Абонемент Синефил')">Оформить карту</button>
+                </div>
+
+                <!-- Тариф 3 -->
+                <div class="price-card">
+                    <div>
+                        <h3>Парная ложа</h3>
+                        <div class="price-amount">2 200 ₽ <span>/ на двоих</span></div>
+                        <ul class="price-list">
+                            <li>Комфортный двухместный диван</li>
+                            <li>Два напитка и закуски включены</li>
+                            <li>Участие в лекции и обсуждении</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-outline" onclick="openModal('Парная ложа')">Забронировать ложу</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ЭКРАН 5: КОНТАКТЫ И ПОДПИСКА -->
+    <section id="contacts">
+        <div class="container">
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <span class="section-tag">Ждем вас на сеансе</span>
+                    <h3>Где нас найти</h3>
+                    <div class="contact-item">
+                        <strong>Адрес:</strong>
+                        Арт-кластер «Завод», корпус 4, 2 этаж
+                    </div>
+                    <div class="contact-item">
+                        <strong>Часы работы:</strong>
+                        Ежедневно с 16:00 до 00:00
+                    </div>
+                    <div class="contact-item">
+                        <strong>Телефон для брони:</strong>
+                        +7 (999) 123-45-67
+                    </div>
+                </div>
+
+                <form class="subscribe-form" onsubmit="handleSubscribe(event)">
+                    <h3>Закрытые анонсы</h3>
+                    <p style="color: var(--text-muted); font-size: 0.95rem;">Оставьте почту, чтобы первыми получать расписание на месяц и доступ к предпродаже билетов.</p>
+                    <input type="email" id="emailInput" placeholder="Ваш e-mail" required>
+                    <button type="submit" class="btn btn-primary">Подписаться на афишу</button>
+                    <p id="subscribeMsg" style="color: var(--gold); font-size: 0.9rem; display: none;">Спасибо! Вы подписаны на рассылку киноклуба.</p>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Киноклуб «ЛЮМЬЕР». Все права защищены.</p>
+    </footer>
+
+    <!-- Модальное окно бронирования -->
+    <div class="modal" id="bookingModal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <span class="section-tag">Быстрая бронь</span>
+            <h3 id="modalTitle" style="margin-bottom: 16px;">Бронирование</h3>
+            <form onsubmit="handleBooking(event)" style="display: flex; flex-direction: column; gap: 14px;">
+                <input type="text" placeholder="Ваше имя" required style="padding: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-dark); color: #fff;">
+                <input type="tel" placeholder="Телефон или Telegram" required style="padding: 12px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-dark); color: #fff;">
+                <button type="submit" class="btn btn-primary">Подтвердить бронь</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        function openModal(title) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('bookingModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('bookingModal').classList.remove('active');
+        }
+
+        function handleBooking(e) {
+            e.preventDefault();
+            alert('Заявка принята! Мы свяжемся с вами для подтверждения мест.');
+            closeModal();
+        }
+
+        function handleSubscribe(e) {
+            e.preventDefault();
+            document.getElementById('subscribeMsg').style.display = 'block';
+            document.getElementById('emailInput').value = '';
+        }
+    </script>
+</body>
+</html>
